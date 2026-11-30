@@ -36,9 +36,13 @@ class ProductController extends Controller
     /**
      * Display the resource.
      */
-    public function show()
+    public function show(Product $product)
     {
-        //
+        // solve N+1 problem (pokud by existovalo vytažení 10 produktů a k němu 10 uživatelů = 11 SQL dotazů, takto by to byly jen 2)
+        // v rámci detailu jednoho produktu je toto "zbytečné", ale může se to hodit vědět a používat to u výpisu jako je index() a podobně.
+        $product->load('user');
+
+        return view('products.show', compact('product'));
     }
 
     /**

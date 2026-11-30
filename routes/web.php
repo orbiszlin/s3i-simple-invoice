@@ -13,8 +13,10 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-   Route::get('/products', [ProductController::class, 'index'])
-       ->name('products.index');
+    Route::get('/products', [ProductController::class, 'index'])
+        ->name('products.index');
+    Route::get('/products/{product}', [ProductController::class, 'show'])
+        ->name('products.show');
 });
 
 Route::middleware('auth')->group(function () {
@@ -23,4 +25,4 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
