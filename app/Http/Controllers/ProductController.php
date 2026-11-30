@@ -48,17 +48,26 @@ class ProductController extends Controller
     /**
      * Show the form for editing the resource.
      */
-    public function edit()
+    public function edit(Product $product)
     {
-        //
+        return view('products.edit', compact('product'));
     }
 
     /**
      * Update the resource in storage.
      */
-    public function update(Request $request)
+    public function update(Request $request, Product $product)
     {
-        //
+        // TODO: validace
+
+        /*$product->name = $request->input('name');
+        $product->description = $request->input('description');
+        $product->price = $request->price;*/
+
+        $product->fill($request->all());
+        $product->save();
+
+        return redirect()->route('products.show', $product);
     }
 
     /**
