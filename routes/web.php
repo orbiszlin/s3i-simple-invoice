@@ -13,6 +13,8 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware(['auth', 'verified'])->group(function () {
+    Route::resource('products', ProductController::class);
+    /*
     Route::get('/products/create', [ProductController::class, 'create'])
         ->name('products.create');
     Route::post('/products', [ProductController::class, 'store'])
@@ -28,6 +30,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::delete('/products/{product}', [ProductController::class, 'destroy'])
         ->name('products.destroy');
+    */
 });
 
 Route::middleware('auth')->group(function () {
