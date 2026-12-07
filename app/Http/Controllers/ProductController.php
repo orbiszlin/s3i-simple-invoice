@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ProductController extends Controller
 {
@@ -20,17 +22,31 @@ class ProductController extends Controller
     /**
      * Show the form for creating the resource.
      */
-    public function create(): never
+    public function create()
     {
-        abort(404);
+        $product = new Product();
+
+        return view('products.create', compact('product'));
     }
 
     /**
      * Store the newly created resource in storage.
      */
-    public function store(Request $request): never
+    public function store(Request $request)
     {
-        abort(404);
+        /** @var User $user */
+        $user = Auth::user();
+
+        $product = $user->products()->create($request->all());
+
+        // $product = Product::create($request->all());
+        /*
+        $product = new Product();
+        $product->fill($request->all());
+        $product->save();
+        */
+
+        return redirect()->route('products.show', $product);
     }
 
     /**
@@ -73,8 +89,11 @@ class ProductController extends Controller
     /**
      * Remove the resource from storage.
      */
-    public function destroy(): never
+    public function destroy(Product $product)
     {
-        abort(404);
+        $product->delete();
+
+        return redirect()->route('products.index');
     }
+
 }
